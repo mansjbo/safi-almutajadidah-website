@@ -1,76 +1,33 @@
-import React, { useEffect, useState } from "react";
+import React from "react";
 import Wrapper from "../../Components/Wrapper";
 import {
 	Box,
-	Typography,
-	Button,
 	Grid,
-	Card,
-	CardContent,
+	Paper,
 	useMediaQuery,
 	useTheme,
+	Typography,
+	Button,
+	Card,
+	CardContent,
 } from "@mui/material";
 import { useTranslation } from "react-i18next";
 import { motion } from "framer-motion";
-import { MapContainer, TileLayer, Marker, Popup } from "react-leaflet";
-import "leaflet/dist/leaflet.css";
-import L from "leaflet";
-import {
-	LocationOn,
-	Public,
-	Schedule,
-	ArrowForward,
-} from "@mui/icons-material";
-
-// Fix for default markers in react-leaflet
-delete L.Icon.Default.prototype._getIconUrl;
-L.Icon.Default.mergeOptions({
-	iconRetinaUrl:
-		"https://unpkg.com/leaflet@1.9.4/dist/images/marker-icon-2x.png",
-	iconUrl: "https://unpkg.com/leaflet@1.9.4/dist/images/marker-icon.png",
-	shadowUrl: "https://unpkg.com/leaflet@1.9.4/dist/images/marker-shadow.png",
-});
-
+import { LocationOn, Public, Schedule } from "@mui/icons-material";
 const Location = () => {
 	const theme = useTheme();
 	const isMobile = useMediaQuery(theme.breakpoints.down("md"));
 	const { t } = useTranslation();
-	const [mapReady, setMapReady] = useState(false);
-
-	// 🔹 Specific location coordinates from Google Maps
-	const specificLocation = {
-		lat: 32.40373, // latitude
-		lng: 14.581843, // longitude
-		label: "Safi Almutajadidah - مستلزمات الأم والطفل", // popup text in both languages
-	};
-
-	console.log(
-		"Location component rendering with coordinates:",
-		specificLocation,
-	);
-
-	useEffect(() => {
-		console.log("Location component mounted");
-		// Delay map rendering to ensure DOM is ready
-		const timer = setTimeout(() => {
-			setMapReady(true);
-		}, 100);
-		return () => {
-			console.log("Location component unmounted");
-			clearTimeout(timer);
-		};
-	}, []);
-
 	return (
 		<Wrapper sx={{ padding: "10px", paddingTop: "9.5rem" }} className={"slide"}>
 			<Box
 				sx={{
-					backgroundColor: "#79797960",
+					backgroundColor: "#7979799f",
 					height: "100%",
-					borderRadius: "20px",
-					padding: isMobile ? "20px" : "40px",
+					borderRadius: "10px",
+					padding: "20px",
+					// paddingTop: "40px",
 					overflowY: "auto",
-					position: "relative",
 				}}>
 				<Box textAlign="center" mb={6}>
 					<motion.div
@@ -223,118 +180,23 @@ const Location = () => {
 					</Grid>
 
 					<Grid size={{ xs: 12, md: 8 }}>
-						<div
-							style={{ height: "400px", width: "100%", position: "relative" }}>
-							{mapReady ? (
-								<MapContainer
-									center={[32.40373, 14.581843]}
-									zoom={15}
-									style={{ height: "100%", width: "100%" }}
-									whenReady={() => console.log("Map is ready!")}>
-									<TileLayer
-										url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
-										attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
-									/>
-									<Marker position={[32.40373, 14.581843]}>
-										<Popup>Safi Almutajadidah - مستلزمات الأم والطفل</Popup>
-									</Marker>
-								</MapContainer>
-							) : (
-								<div
-									style={{
-										height: "100%",
-										display: "flex",
-										alignItems: "center",
-										justifyContent: "center",
-										backgroundColor: "#f0f0f0",
-										borderRadius: "8px",
-									}}>
-									<p>Loading map...</p>
-								</div>
-							)}
-						</div>
-						{/* <motion.div
+						<motion.div
 							initial={{ opacity: 0, x: 50 }}
 							animate={{ opacity: 1, x: 0 }}
 							transition={{ duration: 0.8, delay: 0.4 }}>
-							<Card
-								sx={{
-									width: "100%",
-									height: "100%",
-									display: "flex",
-									flexDirection: "column",
-									background:
-										"linear-gradient(135deg, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0.05) 100%)",
-									backdropFilter: "blur(10px)",
-									border: "1px solid rgba(255,255,255,0.2)",
-									borderRadius: "16px",
-									boxShadow: "0 8px 32px rgba(0,0,0,0.1)",
-								}}>
-								<CardContent sx={{ p: 3, flexGrow: 1 }}>
-									<Box
-										sx={{
-											borderRadius: "16px",
-											height: "100%",
-											backgroundImage:
-												"linear-gradient(180deg, rgba(60,86,134,0.15), rgba(92,124,250,0.05)), url('https://images.unsplash.com/photo-1494526585095-c41746248156?auto=format&fit=crop&w=1400&q=80')",
-											backgroundSize: "cover",
-											backgroundPosition: "center",
-											position: "relative",
-										}}>
-										<Box
-											sx={{
-												position: "absolute",
-												top: 0,
-												left: 0,
-												right: 0,
-												height: "100%",
-												background:
-													"linear-gradient(180deg, rgba(0,0,0,0.1), rgba(0,0,0,0.45))",
-												borderRadius: "16px",
-											}}
-										/>
-										<Box
-											sx={{
-												position: "relative",
-												height: "100%",
-												display: "flex",
-												flexDirection: "column",
-												justifyContent: "space-between",
-												p: 3,
-											}}>
-											<Box>
-												<Typography
-													variant="h5"
-													color="#fff"
-													sx={{ fontWeight: 700, mb: 1 }}>
-													{t("location.mapTitle")}
-												</Typography>
-												<Typography
-													variant="body2"
-													color="#e7e7ff"
-													sx={{ maxWidth: "420px", lineHeight: 1.7 }}>
-													{t("location.mapDescription")}
-												</Typography>
-											</Box>
-											<Button
-												component="a"
-												href="https://maps.google.com?q=Zliten+Libya"
-												target="_blank"
-												variant="contained"
-												color="secondary"
-												sx={{
-													mt: 3,
-													borderRadius: "12px",
-													fontWeight: 700,
-													textTransform: "none",
-												}}>
-												{t("location.mapLink")}
-											</Button>
-										</Box>
-									</Box>
-								</CardContent>
-							</Card>
-						</motion.div> */}
+							<div style={{ width: "100%", height: "400px" }}>
+								<iframe
+									title="Google Map"
+									src="https://www.google.com/maps?q=32.40373,14.581843&z=17&output=embed"
+									width="100%"
+									height="100%"
+									style={{ border: 0, borderRadius: "12px" }}
+									allowFullScreen=""
+									loading="lazy"
+									referrerPolicy="no-referrer-when-downgrade"
+								/>
+							</div>
+						</motion.div>
 					</Grid>
 				</Grid>
 			</Box>
