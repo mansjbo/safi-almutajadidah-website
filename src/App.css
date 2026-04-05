@@ -1,0 +1,62 @@
+/* Root wrapper */
+.app-root {
+	position: relative;
+	width: 100vw;
+	height: 100vh;
+	overflow: hidden;
+}
+
+/* 🎥 Video background */
+.video-bg {
+	position: fixed;
+	top: 0;
+	left: 0;
+	width: 100vw;
+	height: 100vh;
+	object-fit: cover;
+	aspect-ratio: 16/3;
+	z-index: -1;
+}
+
+/* Existing container */
+.container {
+	display: flex;
+	flex-direction: row;
+	width: 500vw; /* 5 sections */
+	height: 100vh;
+	overflow: hidden;
+	transition: transform 0.8s ease-in-out;
+}
+
+/* Sections */
+.container > * {
+	width: 100vw;
+	height: 100vh;
+	flex-shrink: 0;
+	overflow: hidden;
+	position: relative;
+	z-index: 1;
+}
+
+/* Target the whole scrollbar */
+::-webkit-scrollbar {
+	width: 5px; /* width of the vertical scrollbar */
+	height: 12px; /* height of the horizontal scrollbar */
+}
+
+/* Target the scrollbar track */
+::-webkit-scrollbar-track {
+	background: transparent;
+	border-radius: 10px;
+}
+
+/* Target the scrollbar thumb (handle) */
+::-webkit-scrollbar-thumb {
+	background: #ffd700;
+	border-radius: 10px;
+}
+
+/* Change thumb color on hover */
+::-webkit-scrollbar-thumb:hover {
+	background: #ffd700;
+}

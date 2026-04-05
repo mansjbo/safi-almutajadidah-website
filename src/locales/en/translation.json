@@ -1,0 +1,57 @@
+{
+	"navbar": {
+		"home": "Home",
+		"services": "Services",
+		"about": "About Us",
+		"contact": "Contact Us",
+		"products": "Products",
+		"location": "Location"
+	},
+
+	"hero": {
+		"title": "Safi Almutajadidah",
+		"subtitle": "for Importing Mother and Child Supplies"
+	},
+	"about": {
+		"title": "About Us",
+		"description": {
+			"p1": "Safi Almutajadidah Company for Importing Mother and Child Supplies is a trusted provider of high-quality products dedicated to supporting mothers and children at every stage of their journey. We are committed to delivering safe, reliable, and carefully selected supplies that meet international standards and ensure the well-being of families.",
+			"p2": "Our company specializes in importing a wide range of mother and child care products, including baby essentials, maternal health items, and daily care supplies. We work closely with reputable global manufacturers to ensure that every product we offer reflects excellence, safety, and innovation.",
+			"p3": "At Safi Almutajadidah, we believe that exceptional care starts with exceptional products. Therefore, we continuously strive to enhance our offerings, improve our services, and build long-lasting relationships with our partners and customers, aiming to become a leading company in this field.",
+			"p4": "Driven by our commitment to integrity, professionalism, and customer satisfaction we aim to make a positive impact in our community by providing products that families can rely on, contributing to healthier and happier lives for mothers and children."
+		}
+	},
+	"products": {
+		"title": "Our Products"
+	},
+	"contact": {
+		"title": "Contact Us",
+		"subtitle": "Get In Touch",
+		"description": "We'd love to hear from you. Send us a message and we'll respond as soon as possible.",
+		"name": "Name",
+		"email": "Email",
+		"message": "Message",
+		"send": "Send Message",
+		"contactInfo": "Contact Information",
+		"emailLabel": "Email",
+		"phoneLabel": "Phone",
+		"locationLabel": "Location",
+		"emailValue": "info@safi-almutajadidah.com",
+		"phoneValue": "0923508360",
+		"secondPhoneValue": "0913508360",
+		"locationValue": "Zliten, Libya"
+	},
+	"location": {
+		"title": "Our Location",
+		"subtitle": "Find us on the map",
+		"description": "Visit our main office for customer support and product inquiries.",
+		"addressLabel": "Address",
+		"addressValue": "Zliten, Libya",
+		"hoursLabel": "Opening Hours",
+		"hoursValue": "Sat-Thu 9:00 AM - 6:00 PM",
+		"mapLabel": "Map Overview",
+		"mapDescription": "See our office location and directions in a single view.",
+		"mapTitle": "Visit Our Office",
+		"mapLink": "Open in Google Maps"
+	}
+}
