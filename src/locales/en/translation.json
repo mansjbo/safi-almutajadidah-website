@@ -22,7 +22,30 @@
 		}
 	},
 	"products": {
-		"title": "Our Products"
+		"title": "Our Products",
+		"contact_pricing": "Contact for pricing",
+		"items": {
+			"baby_diapers": {
+				"name": "Baby Diapers",
+				"description": "Premium quality diapers for newborn and infants, providing maximum comfort and protection."
+			},
+			"baby_wipes": {
+				"name": "Baby Wipes",
+				"description": "Gentle and hypoallergenic baby wipes, perfect for daily cleaning and diaper changes."
+			},
+			"baby_formula": {
+				"name": "Baby Formula",
+				"description": "Nutritious baby formula milk designed to support healthy growth and development."
+			},
+			"baby_bottles": {
+				"name": "Baby Bottles",
+				"description": "Anti-colic baby bottles with innovative design for comfortable feeding experience."
+			},
+			"baby_care": {
+				"name": "Baby Care Products",
+				"description": "Complete range of baby care essentials including lotions, shampoos, and creams."
+			}
+		}
 	},
 	"contact": {
 		"title": "Contact Us",
